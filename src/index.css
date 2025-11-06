@@ -1,0 +1,612 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 210 15% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 15% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 15% 20%;
+
+    /* ALH System Medical Color Palette */
+    --primary: 182 31% 48%; /* Calm Teal #48A9A6 */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 182 31% 42%;
+
+    --secondary: 0 0% 62%; /* Warm Gray #9E9E9E */
+    --secondary-foreground: 0 0% 100%;
+
+    --success: 122 39% 57%; /* Gentle Green #66BB6A */
+    --success-foreground: 0 0% 100%;
+
+    --alert: 4 90% 58%; /* Clear Red #EF5350 */
+    --alert-foreground: 0 0% 100%;
+
+    --muted: 210 10% 96%;
+    --muted-foreground: 0 0% 62%;
+
+    --accent: 182 31% 95%;
+    --accent-foreground: 182 31% 48%;
+
+    --destructive: 4 90% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 15% 88%;
+    --input: 210 15% 95%;
+    --ring: 182 31% 48%;
+
+    /* Medical UI Specific Tokens */
+    --medical-blue: 208 92% 46%;
+    --medical-blue-light: 208 92% 95%;
+    --clinical-gray: 210 5% 96%;
+    --safety-red: 4 90% 58%;
+    --wellness-green: 122 39% 57%;
+
+    /* Gradients */
+    --gradient-calm: linear-gradient(135deg, hsl(182 31% 48%), hsl(182 31% 55%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 10% 98%));
+    --gradient-therapy: linear-gradient(135deg, hsl(182 31% 95%), hsl(122 39% 95%));
+
+    /* Shadows */
+    --shadow-clinical: 0 2px 8px hsl(210 15% 85% / 0.4);
+    --shadow-card: 0 4px 20px hsl(210 15% 85% / 0.3);
+    --shadow-therapy: 0 8px 32px hsl(182 31% 48% / 0.2);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Enhanced Dark Theme - Intelligent & Sophisticated */
+  .dark {
+    --background: 220 25% 8%; /* Deep Navy Blue */
+    --foreground: 210 20% 95%; /* Soft White */
+
+    --card: 220 20% 12%; /* Elevated Dark Card */
+    --card-foreground: 210 20% 95%;
+
+    --popover: 220 25% 10%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 200 100% 60%; /* Bright Cyan */
+    --primary-foreground: 220 25% 8%;
+    --primary-hover: 200 100% 55%;
+
+    --secondary: 260 60% 55%; /* Electric Purple */
+    --secondary-foreground: 210 20% 95%;
+
+    --success: 150 80% 50%; /* Vibrant Teal */
+    --success-foreground: 220 25% 8%;
+
+    --alert: 10 90% 60%; /* Warm Orange */
+    --alert-foreground: 220 25% 8%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 210 10% 60%;
+
+    --accent: 280 70% 60%; /* Neon Purple */
+    --accent-foreground: 210 20% 95%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 210 20% 95%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 15%;
+    --ring: 200 100% 60%;
+
+    /* Premium Gradients */
+    --gradient-calm: linear-gradient(135deg, hsl(200 100% 60%), hsl(260 60% 55%));
+    --gradient-subtle: linear-gradient(180deg, hsl(220 25% 8%), hsl(220 20% 12%));
+    --gradient-therapy: linear-gradient(135deg, hsl(200 100% 60% / 0.2), hsl(260 60% 55% / 0.2));
+
+    /* Intelligent Shadows with Glow */
+    --shadow-clinical: 0 4px 20px hsl(200 100% 60% / 0.15);
+    --shadow-card: 0 8px 32px hsl(200 100% 60% / 0.2);
+    --shadow-therapy: 0 12px 48px hsl(260 60% 55% / 0.25);
+
+    --sidebar-background: 220 25% 8%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 200 100% 60%;
+    --sidebar-primary-foreground: 220 25% 8%;
+    --sidebar-accent: 220 20% 15%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 200 100% 60%;
+  }
+
+  /* Child Theme - Super Exciting & Playful for Kids! */
+  .child-theme {
+    --background: 200 100% 97%; /* Sky Blue Background */
+    --foreground: 280 70% 35%; /* Deep Purple Text */
+
+    --card: 50 100% 95%; /* Soft Yellow Cards */
+    --card-foreground: 280 70% 35%;
+
+    --popover: 330 100% 95%; /* Soft Pink */
+    --popover-foreground: 280 70% 35%;
+
+    --primary: 280 80% 60%; /* Bright Purple */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 280 80% 50%;
+
+    --secondary: 150 70% 55%; /* Bright Green */
+    --secondary-foreground: 0 0% 100%;
+
+    --success: 120 100% 50%; /* Vibrant Green */
+    --success-foreground: 0 0% 100%;
+
+    --alert: 10 100% 60%; /* Bright Orange (friendly, not scary) */
+    --alert-foreground: 0 0% 100%;
+
+    --muted: 200 50% 90%;
+    --muted-foreground: 280 40% 50%;
+
+    --accent: 330 100% 85%; /* Light Pink */
+    --accent-foreground: 280 70% 35%;
+
+    --destructive: 10 100% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 280 50% 80%;
+    --input: 50 100% 98%;
+    --ring: 280 80% 60%;
+
+    /* Fun Gradients for Child Theme */
+    --gradient-calm: linear-gradient(135deg, hsl(280 80% 60%), hsl(330 100% 70%));
+    --gradient-subtle: linear-gradient(180deg, hsl(200 100% 97%), hsl(50 100% 95%));
+    --gradient-therapy: linear-gradient(135deg, hsl(330 100% 85%), hsl(50 100% 85%), hsl(150 70% 85%));
+
+    /* Playful Shadows */
+    --shadow-clinical: 0 4px 12px hsl(280 80% 60% / 0.3);
+    --shadow-card: 0 6px 24px hsl(280 80% 60% / 0.25);
+    --shadow-therapy: 0 10px 40px hsl(330 100% 70% / 0.3);
+
+    --radius: 1.5rem; /* Extra rounded for playful look */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Child Theme Special Animations & Styles */
+.child-theme {
+  /* Fun bouncy animations */
+  @keyframes bounce-gentle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  @keyframes rainbow-pulse {
+    0%, 100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(20deg); }
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-3deg); }
+    75% { transform: rotate(3deg); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Make cards extra fun */
+  .shadow-clinical {
+    box-shadow: 0 4px 12px hsl(280 80% 60% / 0.3);
+  }
+
+  .shadow-card {
+    box-shadow: 0 6px 24px hsl(280 80% 60% / 0.25);
+  }
+
+  .shadow-therapy {
+    box-shadow: 0 10px 40px hsl(330 100% 70% / 0.3);
+  }
+
+  /* Playful hover effects */
+  button:hover {
+    animation: bounce-gentle 0.6s ease-in-out;
+  }
+
+  /* Card hover effects */
+  [class*="Card"]:hover {
+    animation: float 2s ease-in-out infinite;
+    transform: scale(1.02);
+    transition: transform 0.3s ease;
+  }
+
+  /* Fun borders */
+  * {
+    border-radius: 1.5rem !important;
+  }
+
+  /* Colorful scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(200 100% 95%);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, hsl(280 80% 60%), hsl(330 100% 70%));
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, hsl(280 80% 50%), hsl(330 100% 60%));
+  }
+
+  /* Fun text styles */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 800 !important;
+    letter-spacing: 0.5px;
+  }
+
+  /* Playful badges */
+  [class*="Badge"] {
+    animation: wiggle 2s ease-in-out infinite;
+  }
+
+  /* Exciting buttons */
+  button[class*="medical"], button[class*="default"] {
+    background: linear-gradient(135deg, hsl(280 80% 60%), hsl(330 100% 70%)) !important;
+    box-shadow: 0 4px 15px hsl(280 80% 60% / 0.4);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  button[class*="medical"]:hover, button[class*="default"]:hover {
+    box-shadow: 0 6px 20px hsl(280 80% 60% / 0.6);
+    transform: translateY(-2px);
+  }
+
+  /* Fun icons */
+  svg {
+    filter: drop-shadow(0 2px 4px hsl(280 80% 60% / 0.3));
+  }
+
+  /* Playful inputs */
+  input, textarea, select {
+    border: 3px solid hsl(280 50% 80%) !important;
+    background: hsl(50 100% 98%) !important;
+    font-weight: 600;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: hsl(280 80% 60%) !important;
+    box-shadow: 0 0 0 4px hsl(280 80% 60% / 0.2) !important;
+  }
+
+  /* Colorful background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 20% 30%, hsl(330 100% 95% / 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, hsl(150 70% 90% / 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, hsl(50 100% 90% / 0.2) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Fun loading states */
+  [class*="animate"] {
+    animation-duration: 0.8s !important;
+  }
+
+  /* Playful tooltips */
+  [role="tooltip"] {
+    background: linear-gradient(135deg, hsl(280 80% 60%), hsl(330 100% 70%)) !important;
+    color: white !important;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px hsl(280 80% 60% / 0.4);
+  }
+}
+
+/* Enhanced Dark Theme - Intelligent & Sophisticated Styles */
+.dark {
+  /* Futuristic Animations */
+  @keyframes glow-pulse {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(200 100% 60% / 0.3),
+                  0 0 40px hsl(200 100% 60% / 0.1);
+    }
+    50% { 
+      box-shadow: 0 0 30px hsl(200 100% 60% / 0.5),
+                  0 0 60px hsl(200 100% 60% / 0.2);
+    }
+  }
+
+  @keyframes slide-in-glow {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes border-flow {
+    0%, 100% { border-color: hsl(200 100% 60%); }
+    50% { border-color: hsl(260 60% 55%); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+  }
+
+  /* Premium Card Styling */
+  [class*="Card"] {
+    background: linear-gradient(135deg, hsl(220 20% 12%), hsl(220 20% 14%));
+    border: 1px solid hsl(220 20% 18%);
+    box-shadow: 0 8px 32px hsl(200 100% 60% / 0.1),
+                inset 0 1px 0 hsl(210 20% 95% / 0.05);
+    backdrop-filter: blur(10px);
+    animation: slide-in-glow 0.5s ease-out;
+  }
+
+  [class*="Card"]:hover {
+    border-color: hsl(200 100% 60% / 0.5);
+    box-shadow: 0 12px 48px hsl(200 100% 60% / 0.2),
+                inset 0 1px 0 hsl(210 20% 95% / 0.1);
+    transform: translateY(-2px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Intelligent Button Styling */
+  button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+      transparent, 
+      hsl(200 100% 60% / 0.3), 
+      transparent
+    );
+    transition: left 0.5s;
+  }
+
+  button:hover::before {
+    left: 100%;
+  }
+
+  button[class*="medical"], button[class*="default"] {
+    background: linear-gradient(135deg, hsl(200 100% 60%), hsl(260 60% 55%));
+    box-shadow: 0 4px 20px hsl(200 100% 60% / 0.3);
+    border: 1px solid hsl(200 100% 60% / 0.5);
+  }
+
+  button[class*="medical"]:hover, button[class*="default"]:hover {
+    box-shadow: 0 6px 30px hsl(200 100% 60% / 0.5),
+                0 0 40px hsl(260 60% 55% / 0.3);
+    transform: translateY(-2px);
+  }
+
+  button[class*="outline"] {
+    border: 2px solid hsl(200 100% 60% / 0.3);
+    background: hsl(220 20% 12% / 0.5);
+    backdrop-filter: blur(10px);
+  }
+
+  button[class*="outline"]:hover {
+    border-color: hsl(200 100% 60%);
+    background: hsl(220 20% 15%);
+    box-shadow: 0 0 20px hsl(200 100% 60% / 0.3);
+  }
+
+  /* Sophisticated Input Styling */
+  input, textarea, select {
+    background: hsl(220 20% 15%) !important;
+    border: 1px solid hsl(220 20% 18%) !important;
+    color: hsl(210 20% 95%) !important;
+    transition: all 0.3s ease;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: hsl(200 100% 60%) !important;
+    box-shadow: 0 0 0 3px hsl(200 100% 60% / 0.2),
+                0 0 20px hsl(200 100% 60% / 0.1) !important;
+    background: hsl(220 20% 12%) !important;
+  }
+
+  /* Glowing Badges */
+  [class*="Badge"] {
+    background: linear-gradient(135deg, hsl(200 100% 60%), hsl(260 60% 55%));
+    box-shadow: 0 2px 10px hsl(200 100% 60% / 0.4);
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  /* Premium Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(220 20% 12%);
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, hsl(200 100% 60%), hsl(260 60% 55%));
+    border-radius: 5px;
+    border: 2px solid hsl(220 20% 12%);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, hsl(200 100% 65%), hsl(260 60% 60%));
+    box-shadow: 0 0 10px hsl(200 100% 60% / 0.5);
+  }
+
+  /* Intelligent Header */
+  .bg-white {
+    background: hsl(220 20% 12%) !important;
+    border-bottom: 1px solid hsl(220 20% 18%) !important;
+    box-shadow: 0 4px 20px hsl(200 100% 60% / 0.1) !important;
+  }
+
+  /* Neon Text Effects */
+  h1, h2, h3 {
+    text-shadow: 0 0 10px hsl(200 100% 60% / 0.3);
+  }
+
+  /* Glowing Icons */
+  svg {
+    filter: drop-shadow(0 0 5px hsl(200 100% 60% / 0.3));
+    transition: filter 0.3s ease;
+  }
+
+  svg:hover {
+    filter: drop-shadow(0 0 10px hsl(200 100% 60% / 0.6));
+  }
+
+  /* Premium Gradient Background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 20% 20%, hsl(200 100% 60% / 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, hsl(260 60% 55% / 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, hsl(280 70% 60% / 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Animated Border for Focus Elements */
+  *:focus-visible {
+    outline: 2px solid hsl(200 100% 60%);
+    outline-offset: 2px;
+    animation: border-flow 2s ease-in-out infinite;
+  }
+
+  /* Shimmer Effect on Hover */
+  [class*="Card"]:hover::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+      transparent,
+      hsl(200 100% 60% / 0.1),
+      transparent
+    );
+    animation: shimmer 2s infinite;
+  }
+
+  /* Premium Shadow for Elevated Elements */
+  .shadow-clinical {
+    box-shadow: 0 4px 20px hsl(200 100% 60% / 0.15),
+                0 2px 10px hsl(260 60% 55% / 0.1);
+  }
+
+  .shadow-card {
+    box-shadow: 0 8px 32px hsl(200 100% 60% / 0.2),
+                0 4px 16px hsl(260 60% 55% / 0.15);
+  }
+
+  .shadow-therapy {
+    box-shadow: 0 12px 48px hsl(260 60% 55% / 0.25),
+                0 6px 24px hsl(200 100% 60% / 0.2);
+  }
+
+  /* Intelligent Hover States */
+  [class*="hover\:shadow"]:hover {
+    box-shadow: 0 20px 60px hsl(200 100% 60% / 0.3),
+                0 10px 30px hsl(260 60% 55% / 0.2);
+  }
+
+  /* Neon Accent Lines */
+  .border-l-4 {
+    border-left-color: hsl(200 100% 60%) !important;
+    box-shadow: -4px 0 20px hsl(200 100% 60% / 0.3);
+  }
+
+  /* Premium Alert Styling */
+  .border-alert {
+    border-color: hsl(10 90% 60%) !important;
+    box-shadow: 0 0 20px hsl(10 90% 60% / 0.2);
+  }
+
+  /* Success Glow */
+  .bg-success {
+    box-shadow: 0 0 20px hsl(150 80% 50% / 0.3);
+  }
+
+  /* Intelligent Loading States */
+  [class*="animate-pulse"] {
+    animation: glow-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Premium Dividers */
+  hr, .border-b {
+    border-color: hsl(220 20% 18%) !important;
+    box-shadow: 0 1px 0 hsl(200 100% 60% / 0.1);
+  }
+
+  /* Sophisticated Tooltips */
+  [role="tooltip"] {
+    background: linear-gradient(135deg, hsl(200 100% 60%), hsl(260 60% 55%)) !important;
+    box-shadow: 0 4px 20px hsl(200 100% 60% / 0.4);
+    border: 1px solid hsl(200 100% 60% / 0.5);
+  }
+}
